@@ -12,7 +12,7 @@ The facility is a jagged array `slots[f][s]`. The search runs floor by floor (ou
 |---|---|---|
 | First (started) hour | Rs 10 | Rs 30 |
 | Each additional started hour | Rs 10 | Rs 30 |
-| Daily maximum per started 24 h | Rs 60 | Rs 240 |
+| Daily maximum per started 24 h | Rs 80 (8 h) | Rs 240 (8 h) |
 
 The per-type tariff is chosen with a `switch` on the vehicle type (in the final OOP design this becomes an overridden `ratePerHour()`, Task 7). The slabs themselves are a short `if–else` chain: `minutes == 0`, `hours == 1`, otherwise first + additional, then `if (part > dailyMax)` to apply the cap.
 
@@ -67,7 +67,7 @@ BEGIN
 1.  IF minutes < 0 THEN RAISE "invalid duration" END IF
 2.  IF minutes = 0 THEN RETURN 0 END IF
 3.  SWITCH type
-4.      CASE TWO_WHEELER : first ← 10, extra ← 10, dayMax ← 60
+4.      CASE TWO_WHEELER : first ← 10, extra ← 10, dayMax ← 80
 5.      CASE CAR, EV     : first ← 30, extra ← 30, dayMax ← 240
 6.      DEFAULT          : RAISE "unknown type"
 7.  END SWITCH

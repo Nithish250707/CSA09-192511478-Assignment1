@@ -9,7 +9,7 @@ public class SlabFee {
     /** Returns {firstHour, additionalHour, dailyMax} in rupees for a type. */
     static int[] tariff(Type t) {
         switch (t) {
-            case TWO_WHEELER: return new int[]{10, 10, 60};
+            case TWO_WHEELER: return new int[]{10, 10, 80};
             case CAR:         return new int[]{30, 30, 240};
             case EV:          return new int[]{30, 30, 240};
             default:          throw new IllegalArgumentException("Unknown type " + t);
